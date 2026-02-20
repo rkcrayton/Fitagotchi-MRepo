@@ -1,0 +1,10 @@
+#enviroment file
+.env
+.env*.local
+.venv/
+
+.idea/
+
+#files
+test_main.http
+
