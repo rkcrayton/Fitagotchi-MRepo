@@ -1,0 +1,41 @@
+# Virtual environment
+FItagachi backend/.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Environment files (passed via docker-compose)
+../.env
+.env.*
+
+# Tests
+test_*.http
+tests/
+
+# Docs
+Docs/
+*.md
+
+# OS files
+.DS_Store
+Thumbs.db
