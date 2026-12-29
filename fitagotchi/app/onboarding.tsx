@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 
-import PetAvatar from '@/components/pet/PetAvatar';
+import PixelPet from '@/components/pet/pixel/PixelPet';
 import { Button, Card, Txt } from '@/components/ui';
 import { useTheme } from '@/components/useTheme';
 import { SPECIES_LIST, describeUnlock } from '@/constants/species';
@@ -56,7 +56,7 @@ export default function Onboarding() {
 
             {/* Hero preview of the current selection */}
             <View style={styles.hero}>
-              <PetAvatar species={selected} stage="adult" mood="happy" size={190} />
+              <PixelPet speciesId={selected} stage="adult" mood="happy" size={200} />
               <Txt variant="title" style={styles.heroName}>
                 {chosen.name}
               </Txt>
@@ -92,11 +92,11 @@ export default function Onboarding() {
                         active && shadows.raised,
                       ]}
                     >
-                      <PetAvatar
-                        species={species.id}
+                      <PixelPet
+                        speciesId={species.id}
                         stage="teen"
                         mood={locked ? 'tired' : 'happy'}
-                        size={84}
+                        size={80}
                         animated={false}
                         showShadow={false}
                       />
@@ -124,7 +124,7 @@ export default function Onboarding() {
             </Txt>
 
             <View style={styles.hero}>
-              <PetAvatar species={selected} stage="baby" mood="happy" size={190} />
+              <PixelPet speciesId={selected} stage="baby" mood="happy" size={200} />
             </View>
 
             <Card>

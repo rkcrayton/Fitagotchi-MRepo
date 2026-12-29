@@ -10,7 +10,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 
-import PetAvatar from '@/components/pet/PetAvatar';
+import PixelPet from '@/components/pet/pixel/PixelPet';
 import { Card, ProgressBar, SectionHeader, Txt } from '@/components/ui';
 import { useTheme } from '@/components/useTheme';
 import { ACCESSORIES, SLOT_LABELS, SLOT_ORDER } from '@/constants/accessories';
@@ -40,12 +40,12 @@ export default function Closet() {
         {/* Live preview of everything selected below */}
         <View style={styles.preview}>
           <View style={[styles.spotlight, { backgroundColor: colors.backgroundAlt, borderColor: colors.border }]} />
-          <PetAvatar
-            species={pet.speciesId}
+          <PixelPet
+            speciesId={pet.speciesId}
             stage={pet.stage === 'egg' ? 'baby' : pet.stage}
             mood="happy"
             outfit={pet.outfit}
-            size={190}
+            size={200}
           />
         </View>
 
@@ -79,11 +79,11 @@ export default function Closet() {
                   active && shadows.raised,
                 ]}
               >
-                <PetAvatar
-                  species={species.id}
+                <PixelPet
+                  speciesId={species.id}
                   stage="teen"
                   mood={owned ? 'happy' : 'tired'}
-                  size={76}
+                  size={80}
                   animated={false}
                   showShadow={false}
                 />

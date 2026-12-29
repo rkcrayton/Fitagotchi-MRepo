@@ -1,7 +1,7 @@
 import { Link, Stack } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import PetAvatar from '@/components/pet/PetAvatar';
+import PixelPet from '@/components/pet/pixel/PixelPet';
 import { Txt } from '@/components/ui';
 import { useTheme } from '@/components/useTheme';
 import { Spacing } from '@/constants/theme';
@@ -13,7 +13,7 @@ export default function NotFoundScreen() {
     <>
       <Stack.Screen options={{ title: 'Oops!' }} />
       <View style={[styles.container, { backgroundColor: colors.background }]}>
-        <PetAvatar species="kit" stage="baby" mood="sad" size={150} animated={false} />
+        <PixelPet speciesId="kit" stage="baby" mood="sad" size={160} animated={false} />
         <Txt variant="title" style={styles.title}>
           Nothing here
         </Txt>

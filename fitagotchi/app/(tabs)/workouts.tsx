@@ -15,7 +15,7 @@ import * as Haptics from 'expo-haptics';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 
 import HealthSync from '@/components/HealthSync';
-import PetAvatar from '@/components/pet/PetAvatar';
+import PixelPet from '@/components/pet/pixel/PixelPet';
 import { Button, Card, Chip, Row, Screen, SectionHeader, Txt } from '@/components/ui';
 import { useTheme } from '@/components/useTheme';
 import { Radius, Spacing, Type } from '@/constants/theme';
@@ -107,13 +107,13 @@ export default function WorkoutsScreen() {
     return (
       <Screen scroll={false}>
         <View style={styles.confirm}>
-          <PetAvatar
-            species={pet.speciesId}
+          <PixelPet
+            speciesId={pet.speciesId}
             stage={pet.stage}
             mood="happy"
             activity="celebrating"
             outfit={pet.outfit}
-            size={210}
+            size={200}
           />
 
           <Txt variant="title" style={styles.confirmTitle}>

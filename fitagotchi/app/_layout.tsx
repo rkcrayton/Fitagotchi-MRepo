@@ -63,6 +63,12 @@ function RootLayoutNav() {
     const inAuthGroup = group === '(auth)';
     const inOnboarding = group === 'onboarding';
 
+    // The art lab lives in the (auth) group, so the redirect below would
+    // bounce it straight to the tabs whenever you're signed in — which
+    // made it unreachable in exactly the state you normally develop in.
+    // Dev-only, and the route itself already returns null outside __DEV__.
+    if (__DEV__ && segments[segments.length - 1] === 'petlab') return;
+
     if (!isLoggedIn) {
       if (!inAuthGroup) router.replace('/(auth)/login');
       return;

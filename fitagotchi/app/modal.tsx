@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, Switch, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import PetAvatar from '@/components/pet/PetAvatar';
+import PixelPet from '@/components/pet/pixel/PixelPet';
 import { Button, Card, SectionHeader, Txt } from '@/components/ui';
 import { useTheme } from '@/components/useTheme';
 import { getSpecies } from '@/constants/species';
@@ -51,12 +51,12 @@ export default function SettingsScreen() {
     >
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={styles.hero}>
-          <PetAvatar
-            species={pet.speciesId}
+          <PixelPet
+            speciesId={pet.speciesId}
             stage={pet.stage}
             mood={pet.mood}
             outfit={pet.outfit}
-            size={140}
+            size={160}
             animated={false}
           />
           <Txt variant="caption" color="muted">

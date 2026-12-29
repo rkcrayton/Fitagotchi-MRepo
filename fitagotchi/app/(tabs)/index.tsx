@@ -13,7 +13,7 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 
-import PetAvatar from '@/components/pet/PetAvatar';
+import PixelPet from '@/components/pet/pixel/PixelPet';
 import HealthBar from '@/components/HealthBar';
 import { Badge, Button, Card, ProgressBar, Row, Screen, Txt } from '@/components/ui';
 import { useTheme } from '@/components/useTheme';
@@ -113,13 +113,17 @@ export default function PetScreen() {
             floating on the page background. */}
         <View style={[styles.spotlight, { backgroundColor: colors.backgroundAlt, borderColor: colors.border }]} />
 
-        <PetAvatar
-          species={pet.speciesId}
+        {/* 240 is a whole multiple of the 40px sprite grid, so nothing
+            lands on a half pixel. PixelPet rounds to the nearest multiple
+            anyway, but picking one that already fits keeps the layout
+            honest about the size it actually gets. */}
+        <PixelPet
+          speciesId={pet.speciesId}
           stage={pet.stage}
           mood={pet.mood}
           activity={pet.activity}
           outfit={pet.outfit}
-          size={260}
+          size={240}
           hatchProgress={pet.progress.ratio}
           onPoke={() => {
             if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});

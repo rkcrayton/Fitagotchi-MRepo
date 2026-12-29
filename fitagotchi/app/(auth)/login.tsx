@@ -20,7 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
-import PetAvatar from '@/components/pet/PetAvatar';
+import PixelPet from '@/components/pet/pixel/PixelPet';
 import { Button, Txt } from '@/components/ui';
 import { useTheme } from '@/components/useTheme';
 import { Radius, Spacing, Type } from '@/constants/theme';
@@ -68,7 +68,7 @@ export default function Login() {
         >
           {/* ---- Brand ---- */}
           <Animated.View entering={FadeIn.duration(400)} style={styles.header}>
-            <PetAvatar species="pup" stage="baby" mood="happy" size={150} />
+            <PixelPet speciesId="pup" stage="baby" mood="happy" size={160} />
             <Txt variant="display" style={styles.title}>
               Fitagotchi
             </Txt>

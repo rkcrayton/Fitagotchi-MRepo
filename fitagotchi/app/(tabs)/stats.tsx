@@ -8,7 +8,7 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 
-import PetAvatar from '@/components/pet/PetAvatar';
+import PixelPet from '@/components/pet/pixel/PixelPet';
 import { Badge, Card, ProgressBar, Row, Screen, SectionHeader, StatTile, Txt } from '@/components/ui';
 import { useTheme } from '@/components/useTheme';
 import { Radius, Spacing, colorForHealth } from '@/constants/theme';
@@ -147,12 +147,12 @@ export default function StatsScreen() {
     return (
       <Screen scroll={false}>
         <View style={styles.empty}>
-          <PetAvatar
-            species={pet.speciesId}
+          <PixelPet
+            speciesId={pet.speciesId}
             stage={pet.stage}
             mood="tired"
             outfit={pet.outfit}
-            size={180}
+            size={160}
           />
           <Txt variant="title" style={styles.emptyTitle}>
             No workouts yet
@@ -172,12 +172,12 @@ export default function StatsScreen() {
       {/* ---- Pet summary ---- */}
       <Animated.View entering={FadeInDown.duration(300)}>
         <Card style={styles.petCard}>
-          <PetAvatar
-            species={pet.speciesId}
+          <PixelPet
+            speciesId={pet.speciesId}
             stage={pet.stage}
             mood={pet.mood}
             outfit={pet.outfit}
-            size={84}
+            size={80}
             animated={false}
           />
           <View style={styles.petCardText}>
