@@ -8,7 +8,6 @@
 
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import PetAvatar from '@/components/pet/PetAvatar';
 import PixelPet from '@/components/pet/pixel/PixelPet';
 import { SPECIES_LIST } from '@/constants/species';
 import { ACCESSORIES } from '@/constants/accessories';
@@ -24,16 +23,11 @@ export default function PetLab() {
 
   return (
     <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      {/* Pixel prototype, side by side with the vector pet it may replace. */}
-      <Text style={styles.h1}>Pixel vs vector (live, animated)</Text>
+      <Text style={styles.h1}>Live (animated)</Text>
       <View style={styles.row}>
         <View style={styles.cell}>
           <PixelPet speciesId="pup" stage="adult" mood="happy" activity="idle" size={160} />
-          <Text style={styles.caption}>pixel · idle</Text>
-        </View>
-        <View style={styles.cell}>
-          <PetAvatar species="pup" stage="adult" mood="happy" size={160} />
-          <Text style={styles.caption}>vector · idle</Text>
+          <Text style={styles.caption}>idle</Text>
         </View>
       </View>
 
@@ -124,8 +118,8 @@ export default function PetLab() {
           <View style={styles.row}>
             {STAGES.map((stage) => (
               <View key={stage} style={styles.cell}>
-                <PetAvatar
-                  species={s.id}
+                <PixelPet
+                  speciesId={s.id}
                   stage={stage}
                   mood="happy"
                   size={120}
@@ -139,21 +133,12 @@ export default function PetLab() {
         </View>
       ))}
 
-      <Text style={styles.h1}>Moods (Pup, adult)</Text>
-      <View style={styles.row}>
-        {MOODS.map((mood) => (
-          <View key={mood} style={styles.cell}>
-            <PetAvatar species="pup" stage="adult" mood={mood} size={120} animated={false} />
-            <Text style={styles.caption}>{mood}</Text>
-          </View>
-        ))}
-      </View>
 
       <Text style={styles.h1}>Activities (Drake, adult)</Text>
       <View style={styles.row}>
         {ACTIVITIES.map((a) => (
           <View key={a} style={styles.cell}>
-            <PetAvatar species="drake" stage="adult" mood="happy" activity={a} size={120} animated={false} />
+            <PixelPet speciesId="drake" stage="adult" mood="happy" activity={a} size={120} animated={false} />
             <Text style={styles.caption}>{a}</Text>
           </View>
         ))}
@@ -163,8 +148,8 @@ export default function PetLab() {
       <View style={styles.row}>
         {ACCESSORIES.map((a) => (
           <View key={a.id} style={styles.cell}>
-            <PetAvatar
-              species="kit"
+            <PixelPet
+              speciesId="kit"
               stage="adult"
               mood="content"
               size={120}
@@ -176,13 +161,6 @@ export default function PetLab() {
         ))}
       </View>
 
-      <Text style={styles.h1}>Animated (Axo, teen)</Text>
-      <View style={styles.row}>
-        <View style={styles.cell}>
-          <PetAvatar species="axo" stage="teen" mood="happy" size={200} />
-          <Text style={styles.caption}>live</Text>
-        </View>
-      </View>
     </ScrollView>
   );
 }

@@ -4,7 +4,7 @@
  * ===========================================
  *
  * Cosmetics earned from workout milestones. Like species, these are data —
- * `components/pet/parts/Accessories.tsx` draws each `id`.
+ * `components/pet/pixel/accessories.ts` draws each `id`.
  *
  * One item per slot can be worn at a time.
  */

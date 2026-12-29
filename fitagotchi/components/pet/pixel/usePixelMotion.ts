@@ -3,7 +3,7 @@
  * PIXEL MOTION
  * ===========================================
  *
- * Deliberately not the approach used by `usePetAnimation`.
+ * Deliberately not continuous sine easing.
  *
  * That engine moves everything on continuous `Easing.inOut(Easing.sin)`
  * loops. Perfectly smooth, perfectly periodic, perfectly symmetric, never
@@ -37,7 +37,6 @@ import {
 } from 'react-native-reanimated';
 
 import { PetActivity, PetMood } from '@/types/pet';
-import { energyForMood } from '../usePetAnimation';
 
 /** A held frame: keep the current value for `hold` ms, then snap to `v`. */
 function frame(v: number, hold: number) {
@@ -51,6 +50,22 @@ function sequence(steps: [value: number, hold: number][]) {
 
 function pick<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)];
+}
+
+/**
+ * How lively each mood is, 0-1. Nearly every timing below scales off
+ * this, so tuning the feel of the whole app is mostly tuning this table.
+ */
+const MOOD_ENERGY: Record<PetMood, number> = {
+  happy: 1,
+  content: 0.78,
+  tired: 0.5,
+  sad: 0.34,
+  weak: 0.18,
+};
+
+export function energyForMood(mood: PetMood): number {
+  return MOOD_ENERGY[mood];
 }
 
 export interface PixelMotion {

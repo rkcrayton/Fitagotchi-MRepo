@@ -98,7 +98,7 @@ export interface PixelPetProps {
   speciesId: SpeciesId;
   stage: PetStage;
   mood: PetMood;
-  /** Defaults to idle, matching PetAvatar. */
+  /** Defaults to idle. */
   activity?: PetActivity;
   /** Thumbnails in a grid sit in their own tile and want no contact shadow. */
   showShadow?: boolean;
