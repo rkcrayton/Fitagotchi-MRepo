@@ -8,3 +8,10 @@
 #files
 test_main.http
 
+
+# macOS
+.DS_Store
+
+# python bytecode
+__pycache__/
+*.pyc

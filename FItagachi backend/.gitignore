@@ -1,0 +1,9 @@
+#enviroment file
+../.env
+.venv/
+
+
+
+#files
+test_main.http
+
